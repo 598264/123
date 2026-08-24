@@ -83,3 +83,24 @@ class TestModulo:
         with pytest.raises(ValueError) as excinfo:
             calc.modulo(10, 0)
         assert "除数不能为0" in str(excinfo.value)
+
+
+class TestReciprocal:
+    """取倒数测试"""
+    
+    def test_reciprocal_positive(self, calc):
+        assert calc.reciprocal(2) == 0.5
+    
+    def test_reciprocal_fraction(self, calc):
+        assert calc.reciprocal(0.5) == 2.0
+    
+    def test_reciprocal_one(self, calc):
+        assert calc.reciprocal(1) == 1.0
+    
+    def test_reciprocal_negative(self, calc):
+        assert calc.reciprocal(-4) == -0.25
+    
+    def test_reciprocal_zero(self, calc):
+        with pytest.raises(ValueError) as excinfo:
+            calc.reciprocal(0)
+        assert "不能取0的倒数" in str(excinfo.value)
