@@ -42,6 +42,22 @@ class Calculator:
         if b == 0:
             raise ValueError("除数不能为0")
         return a % b
+    
+    def reciprocal(self, x: float) -> float:
+        """取倒数
+        
+        Args:
+            x: 要取倒数的数值
+            
+        Returns:
+            1/x 的值
+            
+        Raises:
+            ValueError: 当x为0时
+        """
+        if x == 0:
+            raise ValueError("不能取0的倒数")
+        return 1 / x
 
 
 def main():
